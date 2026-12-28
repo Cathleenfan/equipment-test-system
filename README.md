@@ -1,248 +1,272 @@
 
-# 設備自動化檢測系統
-
-Equipment Automated Testing System
-
-**目前版本：V0.4（持續開發中）**
-
-## 專案介紹
-
-本專案使用 C 語言開發一套設備自動化模擬檢測系統，
-以設備測試流程為基礎，整合設備數據檢測、
-測試結果判斷、參數更新、良率統計及數據分析等功能。
-
-透過此專案學習測試軟體開發、模組化程式設計、
-資料處理、功能驗證及異常情況處理，
-並建立設備自動化檢測相關的程式開發能力。
-
-## 開發技術
-
-| 類別 | 技術與應用 |
-| --- | --- |
-| 程式語言 | C Language |
-| 開發環境 | Dev-C++ |
-| 操作介面 | Command Line Interface (CLI) |
-| 程式架構 | 模組化函式設計 |
-| 流程控制 | If-else、Switch-case、迴圈 |
-| 資料處理 | 陣列、字串、指標 |
-| 參數管理 | 指標與函式參數傳遞 |
-| 功能驗證 | 測試案例、輸入驗證與 Debug |
-
-## 已完成功能
-
-- 設備溫度檢測
-- 設備電壓檢測
-- 風扇轉速檢測
-- PASS / FAIL 自動判斷
-- 檢測報告與良率統計
-- 設備名稱搜尋
-- 設備檢測數據更新
-- 使用者輸入驗證
-- 平均值、最大值與最小值分析
-- 指定門檻數量統計
-- 命令列選單操作
-
-## 系統流程
-
-```mermaid
-flowchart TD
-    A[系統啟動] --> B[讀取模擬設備資料]
-    B --> C[執行設備檢測]
-    C --> D[溫度檢測]
-    C --> E[電壓檢測]
-    C --> F[風扇轉速檢測]
-    D --> G{三項皆合格?}
-    E --> G
-    F --> G
-    G -->|Yes| H[PASS]
-    G -->|No| I[FAIL]
-    H --> J[統計檢測結果]
-    I --> J
-    J --> K[產生檢測報告]
-```
+# Equipment Test System
+
+設備自動化檢測系統
+
+## 1. Project Overview｜專案介紹
+
+本專案使用 C/C++ 開發一套模擬設備自動化檢測系統，
+整合設備資料管理、自動化檢測、數據分析、狀態管理、
+CSV 檔案讀寫及軟體自我測試等功能。
+
+透過模組化設計、物件導向程式設計及有限狀態機，
+提升程式的可讀性、可維護性及功能擴充性。
+
+## 2. Features｜主要功能
+
+系統提供以下 16 項選單功能：
+
+1. Run Test：執行設備檢測
+2. Show Report：顯示檢測報告
+3. Search Device：搜尋設備
+4. Exit：離開系統
+5. Update Device：更新設備參數
+6. Data Analysis：設備數據分析
+7. Add Device：新增設備
+8. Delete Device：刪除設備
+9. Show Device Status：顯示設備狀態
+10. Show System State：顯示系統狀態
+11. Reset System State：重設系統狀態
+12. Save Devices to CSV：儲存設備資料
+13. Load Devices from CSV：讀取設備資料
+14. Export Test Report：匯出檢測報告
+15. Automatic Test Workflow：自動化檢測流程
+16. Run Software Self-Test：軟體自我測試
+
+## 3. Technologies｜使用技術
+
+- C / C++11
+- Object-Oriented Programming (OOP)
+- Class and Encapsulation
+- Constructor and Getter
+- Pointer and Reference
+- Structure and Enumeration
+- STL Vector and String
+- Bitwise Operations
+- Finite State Machine (FSM)
+- CSV File I/O
+- Exception Handling
+- Input Validation
+- Unit Testing
+- Boundary Value Testing
+- Regression Testing
+- Modular Programming
+
+## 4. System Architecture｜系統架構
+
+### Project Structure
+
+    EquipmentTestSystem/
+    ├── src/
+    │   ├── main.cpp
+    │   ├── Device.h
+    │   ├── Device.cpp
+    │   ├── TestUtils.h
+    │   ├── TestUtils.cpp
+    │   ├── SystemState.h
+    │   ├── SystemState.cpp
+    │   ├── Equipment.h
+    │   ├── Equipment.cpp
+    │   ├── FileManager.h
+    │   ├── FileManager.cpp
+    │   ├── SelfTest.h
+    │   └── SelfTest.cpp
+    ├── EquipmentTestSystem.dev
+    ├── README.md
+    └── .gitignore
+
+### Module Responsibilities
+
+| Module | Responsibility |
+|---|---|
+| main | 程式入口、主選單及指令分配 |
+| Device | 設備物件、參數管理及設備檢測 |
+| TestUtils | 檢測判斷、統計分析及旗標操作 |
+| SystemState | 系統狀態管理及狀態轉換 |
+| Equipment | 設備管理、檢測流程及報告 |
+| FileManager | CSV 讀寫、報告匯出及自動化流程 |
+| SelfTest | 軟體單元測試及結果統計 |
+
+## 5. Equipment Test Criteria｜設備檢測標準
+
+| Test Item | PASS Criteria |
+|---|---|
+| Temperature | 0 <= Temperature < 80 °C |
+| Voltage | 11.4 <= Voltage <= 12.6 V |
+| Fan Speed | Fan Speed >= 1500 RPM |
+
+設備必須同時符合三項檢測標準，
+最終檢測結果才會判定為 PASS。
+
+系統可統計設備檢測結果、通過數量、
+失敗數量、良率及相關數據。
 
-## 模擬設備測試設計
+## 6. Finite State Machine｜有限狀態機
 
-本階段使用 5 組模擬設備資料，
-以溫度、電壓及風扇轉速作為檢測項目，
-依照預設合格條件，自動判斷設備檢測結果。
+系統包含五種狀態：
 
-### 檢測標準
+- IDLE：待機
+- INITIALIZING：初始化
+- TESTING：檢測中
+- COMPLETED：檢測完成
+- ERROR：系統錯誤
 
-| 檢測項目 | 合格條件 |
-| --- | --- |
-| Temperature | 0°C ≤ Temperature < 80°C |
-| Voltage | 11.4 V ≤ Voltage ≤ 12.6 V |
-| Fan Speed | Fan Speed ≥ 1500 RPM |
-| Final Result | 三項皆合格才判定 PASS |
+正常檢測流程：
 
-### 測試資料與結果
+    IDLE
+      |
+      v
+    INITIALIZING
+      |
+      v
+    TESTING
+      |
+      v
+    COMPLETED
 
-| Device ID | Device Name | Temperature (°C) | Voltage (V) | Fan Speed (RPM) | Expected | Actual |
-| --- | --- | ---: | ---: | ---: | --- | --- |
-| 1001 | FAN-A01 | 65.5 | 12.1 | 2500 | PASS | PASS |
-| 1002 | FAN-A02 | 82.0 | 12.0 | 2300 | FAIL | FAIL |
-| 1003 | FAN-A03 | 71.5 | 11.8 | 1800 | PASS | PASS |
-| 1004 | FAN-A04 | 90.0 | 13.2 | 1200 | FAIL | FAIL |
-| 1005 | FAN-A05 | 68.0 | 12.2 | 2000 | PASS | PASS |
+初始化或檢測過程發生系統錯誤時，
+系統會進入 ERROR 狀態。
 
-### 異常案例分析
+使用者必須重設系統狀態後，才能重新執行檢測。
 
-| 設備名稱 | 溫度檢測 | 電壓檢測 | 轉速檢測 | 最終結果 |
-| --- | --- | --- | --- | --- |
-| FAN-A01 | PASS | PASS | PASS | PASS |
-| FAN-A02 | FAIL | PASS | PASS | FAIL |
-| FAN-A03 | PASS | PASS | PASS | PASS |
-| FAN-A04 | FAIL | FAIL | FAIL | FAIL |
-| FAN-A05 | PASS | PASS | PASS | PASS |
+## 7. Automatic Test Workflow｜自動化檢測流程
 
-- FAN-A02：溫度為 82.0°C，超過合格上限。
-- FAN-A04：溫度過高、電壓過高及風扇轉速不足。
+    Load CSV File
+          |
+          v
+    Validate Device Data
+          |
+          v
+    Initialize Test
+          |
+          v
+    Execute Equipment Test
+          |
+          v
+    Generate Test Report
+          |
+          v
+    Export CSV Report
 
-上述各項判斷結果依據原始測試資料及檢測標準分析，
-目前程式執行畫面顯示設備的最終檢測結果。
+系統可讀取 CSV 設備資料、自動執行檢測、
+顯示檢測結果並匯出報告。
 
-### 測試結果統計
+若流程中發生資料讀取、檢測或報告匯出錯誤，
+系統將停止後續流程並顯示相關訊息。
 
-| 統計項目 | 結果 |
-| --- | ---: |
-| Total Devices | 5 |
-| PASS | 3 |
-| FAIL | 2 |
-| Yield Rate | 60% |
-| 測試案例符合預期數量 | 5/5 |
+## 8. CSV File Format｜資料格式
 
-良率計算方式：
+### Device Data
 
-Yield Rate = (PASS Count / Total Devices) × 100%
+檔案名稱：devices.csv
 
-本次驗證的五組測試資料，
-其實際檢測結果皆符合預期結果。
+    ID,Name,Temperature,Voltage,FanSpeed
+    1001,FAN-A01,65.5,12.1,2500
+    1002,FAN-A02,82,12,2300
+    1003,FAN-A03,71.5,11.8,1800
+    1004,FAN-A04,90,13.2,1200
+    1005,FAN-A05,68,12.2,2000
 
-### 數據分析
+### Test Report
 
-針對設備溫度及電壓資料進行統計分析，
-包含平均值、最大值、最小值及指定門檻數量統計。
+檔案名稱：test_report.csv
 
-| 統計項目 | Temperature | Voltage |
-| --- | ---: | ---: |
-| Average | 75.4°C | 12.3 V |
-| Maximum | 90.0°C | 13.2 V |
-| Minimum | 65.5°C | 11.8 V |
-| 指定門檻 | 80°C | 12.6 V |
-| 達到或超過門檻的數量 | 2 | 1 |
+    ID,Name,Temperature,Voltage,FanSpeed,Result
+    1001,FAN-A01,65.5,12.1,2500,PASS
+    1002,FAN-A02,82,12,2300,FAIL
+    1003,FAN-A03,71.5,11.8,1800,PASS
+    1004,FAN-A04,90,13.2,1200,FAIL
+    1005,FAN-A05,68,12.2,2000,PASS
 
-## 系統實際執行畫面
+## 9. Build and Run｜編譯與執行
 
-### 1. 系統主選單
+### Development Environment
 
-透過命令列選單提供設備檢測、報告查詢、
-設備搜尋、參數更新及數據分析等操作功能。
+- Operating System: Windows
+- IDE: Dev-C++ 5.11
+- Compiler: GCC / MinGW
+- Language Standard: C++11
 
-![主選單](screenshots/main-menu.png)
+### Method 1: Dev-C++
 
-### 2. 設備檢測結果
+1. 開啟 EquipmentTestSystem.dev。
+2. 確認所有 Source Files 已加入專案。
+3. 確認 C++ 編譯參數包含 -std=c++11。
+4. 按下 F11 編譯並執行程式。
+5. 依照主選單選擇需要的功能。
 
-針對五組模擬設備數據執行檢測，
-依據各項合格條件自動產生 PASS / FAIL 結果。
+### Method 2: Command Line
 
-![設備檢測](screenshots/equipment-test.png)
+進入 src 資料夾後執行：
 
-### 3. 檢測報告與良率統計
+    g++ -std=c++11 -Wall -Wextra main.cpp Device.cpp TestUtils.cpp SystemState.cpp Equipment.cpp FileManager.cpp SelfTest.cpp -o Equipment.exe
 
-完成設備檢測後，統計設備數量、
-合格與不合格數量、平均溫度、
-最高溫度及設備檢測良率。
+Windows PowerShell 執行：
 
-![檢測報告](screenshots/test-report.png)
+    .\Equipment.exe
 
-### 4. 設備數據分析
+CSV 檔案將依程式執行時的工作目錄進行讀寫。
 
-透過陣列處理及統計函式，
-計算溫度與電壓的平均值、最大值、
-最小值及達到指定門檻的數量。
+## 10. Software Testing｜軟體測試
 
-![數據分析](screenshots/data-analysis.png)
+系統內建 24 筆自動化單元測試案例。
 
-## 程式設計重點
+| Test Category | Test Cases |
+|---|---:|
+| Temperature | 7 |
+| Voltage | 7 |
+| Fan Speed | 5 |
+| Bitwise Flags | 5 |
+| Total | 24 |
 
-### 模組化程式設計
+### Day 17 Test Results
 
-將設備檢測、結果判斷、資料搜尋、
-參數更新及數據統計拆分為獨立函式，
-提升程式的可讀性與維護性。
+- Total Cases: 24
+- PASS: 24
+- FAIL: 0
+- Pass Rate: 100%
+- Overall Result: PASS
 
-### 指標與陣列應用
+Day 17 版本另完成 10 項功能驗收測試，
+包含錯誤偵測、測試資料獨立性及重複執行測試，
+全部通過。
 
-透過指標傳遞設備參數，
-支援設備數據更新及陣列統計分析，
-並減少重複程式邏輯。
+### Day 18 Refactoring
 
-### 資料與測試結果一致性
+- 完成程式模組化拆分
+- 7 個 Source Files
+- 6 個 Header Files
+- 多檔案編譯成功
+- 主選單正常顯示
+- 重構後回歸測試：10/10 PASS
+- 自動化單元測試：24/24 PASS
+- 測試通過率：100%
+- GCC 獨立編譯驗證：0 Errors、0 Warnings
 
-當設備數據更新後，
-系統會將原本的檢測結果標記為未測試狀態，
-要求使用者重新執行設備檢測，
-避免顯示與目前設備資料不一致的檢測報告。
+## 11. Limitations｜專案限制
 
-### 輸入驗證
+- 目前使用模擬設備資料，尚未串接實體硬體。
+- 使用 Console 操作介面，尚未開發 GUI。
+- 尚未整合 Serial Port、TCP/IP 等設備通訊協定。
+- 目前使用 CSV 管理資料，尚未整合資料庫。
+- CSV 解析採簡化格式，未支援完整引號跳脫規則。
+- 現有測試案例尚未涵蓋所有可能的使用情境。
 
-針對選單指令、設備名稱及數值輸入，
-加入基本的格式檢查與錯誤處理機制。
+## 12. Future Improvements｜未來擴充方向
 
-## 功能驗證
+- 串接實體設備及感測器
+- 整合設備通訊協定
+- 開發圖形化操作介面
+- 即時設備數據監控
+- 檢測參數設定功能
+- 資料庫整合
+- 系統操作紀錄及錯誤日誌
+- 擴充自動化測試案例
 
-本階段以模擬設備資料進行功能測試，
-確認檢測條件、最終結果判斷、
-良率計算及數據統計符合預期。
-
-已完成展示案例的驗證項目：
-
-- 設備合格判斷
-- 單一檢測項目不合格
-- 多項檢測項目不合格
-- PASS / FAIL 數量統計
-- 良率計算
-- 平均值、最大值及最小值計算
-- 指定門檻數量統計
-
-本次五組設備測試資料皆符合預期結果，
-不代表所有可能的測試情境皆已完整驗證。
-
-## 版本開發紀錄
-
-| 開發階段 | 功能 |
-| --- | --- |
-| 基礎檢測 | 溫度、電壓及風扇轉速判斷 |
-| 檢測整合 | PASS / FAIL 與良率統計 |
-| 模組化設計 | 獨立檢測及統計函式 |
-| 選單操作 | 設備檢測、報告與搜尋 |
-| 參數管理 | 設備數據更新與輸入驗證 |
-| 目前 V0.4 | 陣列處理及數據分析 |
-
-## 後續開發規劃
-
-- [ ] 檢測資料儲存與讀取
-- [ ] 自動產生測試紀錄
-- [ ] CSV 檢測報告匯出
-- [ ] 完善異常處理機制
-- [ ] 擴充自動化測試案例
-- [ ] 設備通訊功能
-- [ ] 實體設備整合
-- [ ] 圖形化操作介面
-
-## 專案狀態
-
-目前為 V0.4 個人學習與開發專案，
-已完成基礎設備檢測、結果判斷、
-良率統計、參數管理及數據分析功能。
-
-現階段使用模擬設備數據進行功能驗證，
-尚未串接實際硬體設備。
-
-此 Repository 僅供個人作品成果展示，
-原始程式碼未公開。
-
-## 作者
+## 13. Author｜作者
 
 Cathleen Kuo
+
+Biomedical Engineering, M.S.
+
+Personal Software Engineering Project

@@ -1,0 +1,28 @@
+
+# Compiled files
+*.exe
+*.o
+*.obj
+*.out
+
+# IDE temporary files
+*.layout
+*.depend
+Makefile.win
+
+# Build directories
+build/
+Debug/
+Release/
+
+# Generated test reports
+test_report.csv
+
+# Temporary files
+*.tmp
+*.bak
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
